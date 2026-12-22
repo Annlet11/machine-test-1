@@ -13,8 +13,25 @@ def allcategory(request):
     return Response(category_json_data)
 
 @api_view(["GET"])
-def single(request,id):
+def singlecategory(request,id):
     category_data=Category.objects.get(id=id)
-    CategorySerializer_obj=CategorySerializer(category_data,many=True)
+    CategorySerializer_obj=CategorySerializer(category_data,many=False)
     category_json_data=CategorySerializer_obj.data
     return Response(category_json_data)
+
+@api_view(["DELETE"])
+def deletecategory(request,id):
+    data=Category.objects.get(id=id)
+    data.delete()
+    return Response("data have been deleted")
+
+@api_view(["POST"])
+def addacategory(request):
+    print(request.data)
+    CategorySerializer_obj=CategorySerializer(data=request.data)
+    print(CategorySerializer_obj.is_valid())
+    if CategorySerializer_obj.is_valid():
+        CategorySerializer_obj.save()
+        return Response("data has been added")
+    return Response(CategorySerializer_obj.errors)
+
