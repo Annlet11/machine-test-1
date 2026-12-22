@@ -23,7 +23,7 @@ def singlecategory(request,id):
 def deletecategory(request,id):
     data=Category.objects.get(id=id)
     data.delete()
-    return Response("data have been deleted")
+    return Response("category have been deleted")
 
 @api_view(["POST"])
 def addacategory(request):
@@ -32,6 +32,16 @@ def addacategory(request):
     print(CategorySerializer_obj.is_valid())
     if CategorySerializer_obj.is_valid():
         CategorySerializer_obj.save()
-        return Response("data has been added")
+        return Response("category has been added")
     return Response(CategorySerializer_obj.errors)
 
+@api_view(["PUT"])
+def updatecategory(request,id):
+    print(request.data)
+    category_obj=Category.objects.get(id=id)
+    CategorySerializer_obj=CategorySerializer(data=request.data,instance=category_obj,partial=False)
+    print(CategorySerializer_obj.is_valid())
+    if CategorySerializer_obj.is_valid():
+        CategorySerializer_obj.save()
+        return Response("category has been updated")
+    return Response(CategorySerializer_obj.errors)
